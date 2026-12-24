@@ -9,6 +9,24 @@ Versions follow [Semantic Versioning](https://semver.org/): **MAJOR.MINOR.PATCH*
 
 ---
 
+## [1.2.0] – 2026-12-25
+
+### Added
+- **Credit cards look like real cards**: chip, network (Visa / Mastercard / JCB / Amex), last 4 digits, balance to pay, and available credit
+- **Debit cards**: Personal savings accounts show as debit cards with **Saved** (total) and **This cut-off** (15th or 30th), plus a goal badge (e.g. "15% of goal", "Goal reached")
+- **Card colours**: 11 to choose from, including red, black, teal and deep blue (#08306B), for both credit and debit cards
+- **Due-soon badge** on credit cards (turns white when 3 days or less)
+- **Log payment** button on each credit card and **Add deposit** button on every goal, which open the right form with that card or goal selected
+- Network and last 4 digits fields when adding or editing a credit card or a Personal goal
+
+### Changed
+- Credit cards show as a wallet grid above the forms
+- Goals section: Personal debit cards across the top, Travel and Gadgets side by side below
+- The credit card usage bar turns red at 90% or more of the limit
+- The Add a credit card form opens by itself when you have no cards yet
+
+---
+
 ## [1.1.0] – 2026-11-25
 
 ### Added

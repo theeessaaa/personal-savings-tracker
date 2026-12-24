@@ -2,7 +2,7 @@
 
 A simple savings tracker for your phone. It keeps your **Personal**, **Travel**, and **Gadget** savings separate, tracks how much you save every **payday cut-off** (15th and 30th), and keeps an eye on your **credit card** balances.
 
-**Current version:** 1.1.0 – see [CHANGELOG.md](CHANGELOG.md) for what's new.
+**Current version:** 1.2.0 – see [CHANGELOG.md](CHANGELOG.md) for what's new.
 
 It works **offline** once installed, and all your data stays on your phone.
 
@@ -17,6 +17,7 @@ It works **offline** once installed, and all your data stays on your phone.
 - **Payday cut-offs** – every deposit is filed under the **15th** (days 1–15) or **30th** (days 16–end of month) cut-off
 - **Monthly table** – see each pot's 15th, 30th, and month totals
 - **Year view** – bar chart of every month, split by cut-off
+- **Debit cards** – each Personal savings account shows as a debit card with the total saved and this cut-off's savings
 - **Goals with progress bars** – set a target and see how much is left
 - **Edit goals** – change the name, target, category, or device anytime
 - **Credit cards** – see the balance to pay and available credit for each card, log payments and purchases, and get a due-date reminder
@@ -51,10 +52,12 @@ Go to **Goals → Add a goal**:
 | Travel | The country | Japan |
 | Gadget | The device model (then pick Phone / iPad / MacBook) | iPhone 17 Pro |
 
+For **Personal**, you can also pick the debit card's **network**, **last 4 digits** (optional) and **colour**, so it shows as a debit card.
+
 Add a **target amount** if you have one (optional).
 
 ### 3. Log a deposit every payday
-In **Log a payday deposit**:
+Tap **Add deposit** under any goal or debit card, or use **Log a payday deposit**:
 1. Choose **Deposit** (or **Withdrawal**)
 2. Pick the pot
 3. Enter the amount
@@ -72,16 +75,16 @@ Tap **Edit** on a goal card to change its name, target, category, or device, the
 
 ### 6. Track your credit cards
 1. Go to **Credit cards → Add a credit card**.
-2. Enter a **nickname** (e.g. BPI Amore Visa), the **credit limit**, the **balance to pay now**, and the **due day** (optional).
-   > Use a nickname only. Never type your card number.
-3. Use **Log card activity** to record:
+2. Enter a **nickname** (e.g. BPI Amore), the **network**, the **last 4 digits** (optional), the **credit limit**, the **balance to pay now**, the **due day** (optional), and pick a **card colour** (11 to choose from).
+   > Only type the last 4 digits. Never type your full card number.
+3. Each card shows up as a real-looking card. Tap **Log payment** under a card to pay it, or use **Log card activity** to record:
    - **Payment** – money you paid to the card (lowers the balance to pay)
    - **Purchase** – something you charged to the card (raises the balance to pay)
 4. Each card shows:
    - **To pay** = starting balance + purchases − payments
    - **Available** = credit limit − balance to pay
    - How much of your limit is used, and when the next payment is due
-5. When your new statement arrives, tap **Edit** on the card and type the statement balance in **Balance to pay** to match it.
+5. When your new statement arrives, tap **Edit** under the card and type the statement balance in **Balance to pay** to match it.
 
 Card payments also show in the monthly table (by 15th / 30th cut-off) and in **History**. Credit cards are **not** counted in your total savings.
 

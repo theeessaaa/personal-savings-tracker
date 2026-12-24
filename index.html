@@ -72,7 +72,8 @@ tfoot td{font-weight:700;border-bottom:0;font-size:17px}
 .yrow .num{text-align:right;white-space:nowrap;font-weight:600}
 .key{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-bottom:10px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.goals{display:block}.goals2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.gcol .wallet{margin-top:4px}.cc-type{display:block;font-size:11px;font-weight:700;font-style:normal;letter-spacing:.08em;opacity:.85;text-align:right}
 .gcol h3{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .goal{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--bg)}
 .goal .gh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -93,11 +94,40 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 footer{border-top:1px solid var(--line)}
 .msg{font-size:14px;margin-top:10px;min-height:20px}
 .ccnums{display:flex;gap:24px;flex-wrap:wrap;margin-top:6px}.ccnums small{display:block}.ccnums .num{font-size:22px;font-weight:700;white-space:nowrap}
-.cc .due{font-size:13px;color:var(--mute);white-space:nowrap}
+.wallet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 20px;margin-top:22px}
+.ccard{position:relative;aspect-ratio:1.586;border-radius:18px;padding:18px 20px;color:#fff;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;
+background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.22),transparent 46%),linear-gradient(135deg,var(--c1),var(--c2));
+box-shadow:0 14px 28px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28)}
+.ccard::before,.ccard::after{content:"";position:absolute;border-radius:50%;z-index:-1;aspect-ratio:1}
+.ccard::before{width:85%;right:-32%;bottom:-62%;border:30px solid rgba(255,255,255,.07)}
+.ccard::after{width:55%;right:-6%;bottom:-48%;border:18px solid rgba(255,255,255,.06)}
+.cc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cc-name{font-size:16px;font-weight:700;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cc-net{font-weight:800;font-style:italic;font-size:17px;white-space:nowrap;opacity:.95}
+.cc-mid{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cc-chip{flex:none;width:42px;height:32px;border-radius:7px;position:relative;background:linear-gradient(135deg,#f6e3a1,#c9a24a 55%,#f0d98c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}
+.cc-chip::before{content:"";position:absolute;inset:10px 0;border-block:1px solid rgba(0,0,0,.28)}
+.cc-chip::after{content:"";position:absolute;inset:0 14px;border-inline:1px solid rgba(0,0,0,.28)}
+.cc-num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(14px,4.2vw,18px);letter-spacing:.1em;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.cc-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.cc-bot small{display:block;font-size:12px;opacity:.85}
+.cc-amt{font-size:clamp(18px,5vw,22px);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cc-due{font-size:12px;font-weight:600;background:rgba(0,0,0,.28);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.cc-due.soon{background:#fff;color:#b3261e}
+.cc-meta{padding:12px 2px 0}
+.cc-meta small{color:var(--mute);font-size:13px}
+.cc-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}
+.cc-actions .btn{margin-right:auto}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.swatches label{margin:0;width:38px;height:38px;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.swatches input{position:absolute;opacity:0;width:1px;min-height:0}
+.swatches label:has(input:checked){outline:3px solid var(--ink);outline-offset:2px}
+.swatches label:has(input:focus-visible){outline:3px solid var(--t);outline-offset:2px}
+.ccedit{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--bg)}
 .news{border:2px solid var(--band);border-radius:16px;padding:16px 20px;background:var(--mist)}
 .news h3{margin:0 0 6px;font-size:18px}.news ul{margin:6px 0 12px;padding-left:20px}.news .ver{margin-top:12px}
 .linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;min-height:32px}
-@media(max-width:900px){.pots{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.goals{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.pots{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.goals2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){th,td{padding:8px 4px}.rng{display:none}.tag{display:none}.pots{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pot{padding:12px 14px}.pot .num{font-size:21px}table{font-size:13px}.yrow{grid-template-columns:36px minmax(0,1fr) 88px}.hist li{grid-template-columns:72px minmax(0,1fr) auto auto;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.meter i,.bar i{transition:width .5s ease}}
 </style>
@@ -153,6 +183,13 @@ footer{border-top:1px solid var(--line)}
         <div id="gKindW" hidden><label for="gKind">Device</label><select id="gKind"><option>Phone</option><option>iPad</option><option>MacBook</option></select></div>
       </div>
       <label for="gName" id="gNameL">Bank account</label><input id="gName" required>
+      <div id="gDebW">
+        <div class="row">
+          <div><label for="gNet">Debit card network</label><select id="gNet"><option>Visa</option><option>Mastercard</option><option>JCB</option><option value="">Other / none</option></select></div>
+          <div><label for="gLast4">Last 4 digits (optional)</label><input id="gLast4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234"></div>
+        </div>
+        <label>Card colour</label><div class="swatches" id="gColors"></div>
+      </div>
       <label for="gTarget">Target (₱, optional)</label><input id="gTarget" type="number" inputmode="decimal" min="0" step="0.01">
       <div style="margin-top:16px"><button class="btn" type="submit">Add goal</button></div>
     </form>
@@ -162,7 +199,8 @@ footer{border-top:1px solid var(--line)}
 <section class="band" id="cc" style="background:var(--card)"><div class="wrap">
   <h2>Credit cards</h2>
   <div class="stats" id="ccSum"></div>
-  <div class="grid2" style="margin-top:20px">
+  <div class="wallet" id="ccList"></div>
+  <div class="grid2" style="margin-top:32px">
     <form class="card" id="ccTx" style="background:var(--bg)">
       <h3 style="margin:0 0 10px;font-size:18px">Log card activity</h3>
       <div class="seg" role="radiogroup" aria-label="Card activity type">
@@ -179,21 +217,23 @@ footer{border-top:1px solid var(--line)}
       <div style="margin-top:16px"><button class="btn" type="submit">Save card activity</button></div>
       <div class="msg" id="cMsg" role="status"></div>
     </form>
-    <div>
-      <div id="ccList"></div>
-      <details class="card" style="background:var(--bg)"><summary><b>Add a credit card</b></summary>
-        <form id="ccForm">
-          <label for="ccName">Card name</label><input id="ccName" required placeholder="e.g. BPI Amore Visa">
-          <p class="note" style="margin:4px 0 0">Use a nickname only. Never type the card number.</p>
-          <div class="row">
-            <div><label for="ccLimit">Credit limit (₱)</label><input id="ccLimit" type="number" inputmode="decimal" min="0" step="0.01" required></div>
-            <div><label for="ccOpen">Balance to pay now (₱)</label><input id="ccOpen" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div>
-          </div>
-          <label for="ccDue">Due date (day of month, optional)</label><input id="ccDue" type="number" inputmode="numeric" min="1" max="31" placeholder="e.g. 5">
-          <div style="margin-top:16px"><button class="btn" type="submit">Add card</button></div>
-        </form>
-      </details>
-    </div>
+    <details class="card" id="ccAdd" style="background:var(--bg)"><summary><b>Add a credit card</b></summary>
+      <form id="ccForm">
+        <label for="ccName">Card name</label><input id="ccName" required placeholder="e.g. BPI Amore">
+        <div class="row">
+          <div><label for="ccNet">Network</label><select id="ccNet"><option>Visa</option><option>Mastercard</option><option>JCB</option><option>Amex</option><option value="">Other</option></select></div>
+          <div><label for="ccLast4">Last 4 digits (optional)</label><input id="ccLast4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234"></div>
+        </div>
+        <p class="note" style="margin:4px 0 0">Only the last 4 digits, to tell your cards apart. Never type the full card number.</p>
+        <div class="row">
+          <div><label for="ccLimit">Credit limit (₱)</label><input id="ccLimit" type="number" inputmode="decimal" min="0" step="0.01" required></div>
+          <div><label for="ccOpen">Balance to pay now (₱)</label><input id="ccOpen" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div>
+        </div>
+        <label for="ccDue">Due date (day of month, optional)</label><input id="ccDue" type="number" inputmode="numeric" min="1" max="31" placeholder="e.g. 5">
+        <label>Card colour</label><div class="swatches" id="ccColors"></div>
+        <div style="margin-top:16px"><button class="btn" type="submit">Add card</button></div>
+      </form>
+    </details>
   </div>
 </div></section>
 
@@ -217,8 +257,8 @@ footer{border-top:1px solid var(--line)}
 </div></footer>
 
 <script type="application/json" id="state" data-own>{"v":1,"goals":[
-{"id":"g1","cat":"personal","name":"BPI Savings","target":100000,"s":1},
-{"id":"g2","cat":"personal","name":"GoTyme","target":30000,"s":1},
+{"id":"g1","cat":"personal","name":"BPI Savings","net":"Mastercard","last4":"8831","color":"ocean","target":100000,"s":1},
+{"id":"g2","cat":"personal","name":"GoTyme","net":"Visa","color":"graphite","target":30000,"s":1},
 {"id":"g3","cat":"travel","name":"Japan","target":80000,"s":1},
 {"id":"g4","cat":"travel","name":"South Korea","target":50000,"s":1},
 {"id":"g5","cat":"gadget","kind":"Phone","name":"iPhone 17 Pro","target":75000,"s":1},
@@ -239,14 +279,15 @@ footer{border-top:1px solid var(--line)}
 {"id":"e12","goal":"g3","amt":2500,"date":"2026-11-15","cut":"15","s":1},
 {"id":"e13","goal":"g5","amt":1500,"date":"2026-11-15","cut":"15","s":1},
 {"id":"e14","goal":"g2","amt":1000,"date":"2026-11-20","cut":"30","note":"Extra from side gig","s":1}],
-"cards":[{"id":"c1","name":"BPI Visa","limit":50000,"open":8200,"due":5,"s":1}],
+"cards":[{"id":"c1","name":"BPI Amore","net":"Visa","last4":"0420","color":"emerald","limit":50000,"open":8200,"due":5,"s":1}],
 "cardTx":[
 {"id":"t1","card":"c1","type":"pay","amt":3000,"date":"2026-11-15","cut":"15","note":"Oct statement","s":1},
 {"id":"t2","card":"c1","type":"charge","amt":2450,"date":"2026-11-18","cut":"30","note":"Groceries","s":1}]}</script>
 <script data-own>
 {
-const APP_VERSION='1.1.0';
+const APP_VERSION='1.2.0';
 const CHANGES=[
+ {v:'1.2.0',date:'2026-12-25',items:['Credit cards now look like real cards, with their own colour, network and last 4 digits','Personal savings accounts now show as debit cards, with the total saved and this cut-off','Due-soon badge and Log payment button on each credit card','Add deposit button on every goal','11 card colours to choose from, including red, black, teal and deep blue']},
  {v:'1.1.0',date:'2026-11-25',items:['Credit cards: see the balance to pay and the available credit for each card','Log card purchases and payments by payday cut-off','Card payments now show in the monthly table and history','Version number and this What\'s new note']},
  {v:'1.0.0',date:'2026-11-25',items:['Personal, Travel and Gadget savings, tracked by 15th and 30th cut-off','Monthly table and year view','Editable goals with targets and progress','Works offline, with backup and restore']}];
 const $=s=>document.querySelector(s);
@@ -270,6 +311,12 @@ const byCat=c=>sum(S.entries.filter(e=>goal(e.goal)?.cat===c));
 const inMonth=(ym,cut)=>S.entries.filter(e=>e.date.slice(0,7)===ym&&(!cut||e.cut===cut));
 const uid=()=>Math.random().toString(36).slice(2,9);
 const card=id=>S.cards.find(c=>c.id===id);
+const CCOL={midnight:['#1c2140','#3d4c93'],emerald:['#04382b','#109f6f'],ocean:['#0a3566','#2287d9'],rose:['#6e1430','#d9467a'],coral:['#8c2a1b','#ee6a4c'],gold:['#5a4012','#c8962f'],graphite:['#1d2024','#5a636c'],red:['#5c0b0b','#d12a2a'],black:['#050505','#2b2b2b'],teal:['#053f44','#139ea3'],navy:['#08306B','#14478f']};
+const CKEYS=Object.keys(CCOL);
+const ccColor=c=>CCOL[c.color]?c.color:CKEYS[Math.max(0,S.cards.indexOf(c))%CKEYS.length];
+const dbColor=g=>{if(CCOL[g.color])return g.color;const ps=S.goals.filter(x=>x.cat==='personal');return CKEYS[(Math.max(0,ps.indexOf(g))+1)%CKEYS.length]};
+const swatches=(name,sel)=>CKEYS.map(k=>`<label style="--c1:${CCOL[k][0]};--c2:${CCOL[k][1]}" title="${k}"><input type="radio" name="${name}" value="${k}"${k===sel?' checked':''} aria-label="${k}"></label>`).join('');
+const NETS=['Visa','Mastercard','JCB','Amex'];
 const ccOut=c=>(c.open||0)+S.cardTx.filter(t=>t.card===c.id).reduce((t,x)=>t+(x.type==='charge'?x.amt:-x.amt),0);
 const ccAvail=c=>(c.limit||0)-ccOut(c);
 const ccPaid=(ym,cut,id)=>sum(S.cardTx.filter(t=>t.type==='pay'&&t.date.slice(0,7)===ym&&(!cut||t.cut===cut)&&(!id||t.card===id)));
@@ -323,23 +370,35 @@ function cards(){
   $('#ccSum').innerHTML=S.cards.length?`<div><span class="lbl">Total to pay</span><b>${peso(Math.max(0,tOut))}</b></div><div><span class="lbl">Total available</span><b>${peso(tLim-tOut)}</b></div><div><span class="lbl">Total limit</span><b>${peso(tLim)}</b></div><div><span class="lbl">Paid in ${mName(ym,{month:'long'})}</span><b>${peso(ccPaid(ym))}</b></div>`:'';
   $('#ccList').innerHTML=S.cards.map(c=>{
     if(c.id===editCard)return ccEditForm(c);
-    const o=ccOut(c),av=ccAvail(c),u=c.limit?Math.min(100,Math.max(0,o/c.limit*100)):0,nd=nextDue(c.due);
-    const dueTxt=nd?(o>0?`Due ${nd.d.toLocaleDateString('en',{month:'short',day:'numeric'})} · ${nd.days===0?'today':nd.days===1?'tomorrow':'in '+nd.days+' days'}`:`Due every ${c.due}${['th','st','nd','rd'][(c.due%10<4&&Math.floor(c.due/10)!==1)?c.due%10:0]}`):'';
-    return `<div class="goal cc"><div class="gh"><b>${esc(c.name)}</b><span class="due">${dueTxt}</span></div>
-    <div class="ccnums"><div><small>${o<0?'Overpaid':'To pay'}</small><span class="num ${o>0?'neg':''}">${peso(Math.abs(o))}</span></div><div><small>Available</small><span class="num">${peso(av)}</span></div></div>
-    ${c.limit?`<div class="meter"><i style="width:${u}%;background:var(--g)"></i></div><small>${Math.round(u)}% of ${peso(c.limit)} limit used</small>`:'<small>No limit set</small>'}
-    <div style="display:flex;justify-content:flex-end;gap:4px"><button class="x" data-act="editcard" data-id="${c.id}">Edit</button><button class="x" data-act="delcard" data-id="${c.id}">Remove card</button></div></div>`}).join('')||'<p class="empty">No credit cards yet. Add one below.</p>';
+    const o=ccOut(c),av=ccAvail(c),u=c.limit?Math.min(100,Math.max(0,o/c.limit*100)):0,nd=nextDue(c.due),[c1,c2]=CCOL[ccColor(c)];
+    const ord=n=>n+['th','st','nd','rd'][(n%10<4&&Math.floor(n%100/10)!==1)?n%10:0];
+    const dueTxt=nd?(o>0?`Due ${nd.d.toLocaleDateString('en',{month:'short',day:'numeric'})} · ${nd.days===0?'today':nd.days===1?'tomorrow':'in '+nd.days+' days'}`:`Due every ${ord(c.due)}`):'No due date set';
+    const chip=nd&&o>0?`<span class="cc-due${nd.days<=3?' soon':''}">${nd.days===0?'Due today':nd.days===1?'Due tomorrow':'Due in '+nd.days+'d'}</span>`:'';
+    return `<div class="ccwrap"><article class="ccard" style="--c1:${c1};--c2:${c2}" aria-label="${esc(c.name)} card">
+      <div class="cc-top"><span class="cc-name">${esc(c.name)}</span><span class="cc-net">${c.net?esc(c.net.toUpperCase()):''}</span></div>
+      <div class="cc-mid"><span class="cc-chip" aria-hidden="true"></span>${chip}</div>
+      <div class="cc-num">•••• •••• •••• ${c.last4?esc(c.last4):'••••'}</div>
+      <div class="cc-bot"><div><small>${o<0?'Overpaid':'To pay'}</small><span class="cc-amt">${peso(Math.abs(o))}</span></div><div style="text-align:right"><small>Available</small><span class="cc-amt">${peso(av)}</span></div></div>
+    </article>
+    <div class="cc-meta">${c.limit?`<div class="meter"><i style="width:${u}%;background:${u>=90?'var(--neg)':c2}"></i></div><small>${Math.round(u)}% of ${peso(c.limit)} used · ${dueTxt}</small>`:`<small>No limit set · ${dueTxt}</small>`}
+      <div class="cc-actions"><button class="btn sm ghost" data-act="paycard" data-id="${c.id}">Log payment</button><button class="x" data-act="editcard" data-id="${c.id}">Edit</button><button class="x" data-act="delcard" data-id="${c.id}">Remove</button></div></div></div>`}).join('')||'<p class="empty">No credit cards yet. Add your first one below.</p>';
+  const add=$('#ccAdd');if(!S.cards.length&&!add.dataset.auto){add.open=true;add.dataset.auto=1}
+  if(!$('#ccColors').innerHTML)$('#ccColors').innerHTML=swatches('ccColor',CKEYS[S.cards.length%CKEYS.length]);
   const sel=$('#cCard'),v=sel.value;
   sel.innerHTML=S.cards.length?S.cards.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join(''):'<option value="">Add a card first</option>';
   if(v&&card(v))sel.value=v;
 }
 function ccEditForm(c){
-  return `<form class="goal ccedit" data-id="${c.id}"><b>Edit card</b>
+  const net=c.net||'';
+  return `<form class="ccedit" data-id="${c.id}"><b>Edit card</b>
     <label for="xN-${c.id}">Card name</label><input id="xN-${c.id}" name="name" required value="${esc(c.name)}">
+    <div class="row"><div><label for="xW-${c.id}">Network</label><select id="xW-${c.id}" name="net">${NETS.map(n=>`<option${n===net?' selected':''}>${n}</option>`).join('')}<option value=""${net===''?' selected':''}>Other</option></select></div>
+    <div><label for="x4-${c.id}">Last 4 digits</label><input id="x4-${c.id}" name="last4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" value="${esc(c.last4||'')}"></div></div>
     <div class="row"><div><label for="xL-${c.id}">Credit limit (₱)</label><input id="xL-${c.id}" name="limit" type="number" inputmode="decimal" min="0" step="0.01" value="${c.limit||''}"></div>
     <div><label for="xD-${c.id}">Due day</label><input id="xD-${c.id}" name="due" type="number" min="1" max="31" value="${c.due||''}"></div></div>
     <label for="xO-${c.id}">Balance to pay (₱)</label><input id="xO-${c.id}" name="bal" type="number" inputmode="decimal" step="0.01" value="${Math.round(ccOut(c)*100)/100}">
     <p class="note" style="margin:4px 0 0">Change this to match your latest statement.</p>
+    <label>Card colour</label><div class="swatches">${swatches('color',ccColor(c))}</div>
     <div class="row" style="margin-top:14px"><button class="btn sm" type="submit">Save</button><button class="btn ghost sm" type="button" data-act="cancelcard">Cancel</button></div></form>`;
 }
 function news(all){
@@ -357,18 +416,39 @@ function year(){
 function editForm(g){
   const kOpts=['Phone','iPad','MacBook'].map(k=>`<option${g.kind===k?' selected':''}>${k}</option>`).join('');
   const cOpts=Object.entries(CATS).map(([k,c])=>`<option value="${k}"${g.cat===k?' selected':''}>${c.l}</option>`).join('');
-  return `<form class="goal gedit" data-id="${g.id}"><b>Edit goal</b>
+  return `<form class="goal gedit${g.cat==='personal'?' ccedit':''}" data-id="${g.id}"><b>Edit goal</b>
     <label for="eN-${g.id}">Name</label><input id="eN-${g.id}" name="name" required value="${esc(g.name)}">
     <div class="row"><div><label for="eC-${g.id}">Category</label><select id="eC-${g.id}" name="cat">${cOpts}</select></div>
     <div class="ekind"${g.cat==='gadget'?'':' hidden'}><label for="eK-${g.id}">Device</label><select id="eK-${g.id}" name="kind">${kOpts}</select></div></div>
+    <div class="edeb"${g.cat==='personal'?'':' hidden'}><div class="row"><div><label for="eW-${g.id}">Debit card network</label><select id="eW-${g.id}" name="net">${NETS.slice(0,3).map(n=>`<option${n===(g.net??'Visa')?' selected':''}>${n}</option>`).join('')}<option value=""${g.net===''?' selected':''}>Other / none</option></select></div>
+    <div><label for="e4-${g.id}">Last 4 digits</label><input id="e4-${g.id}" name="last4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" value="${esc(g.last4||'')}"></div></div>
+    <label>Card colour</label><div class="swatches">${swatches('color',dbColor(g))}</div></div>
     <label for="eT-${g.id}">Target (₱)</label><input id="eT-${g.id}" name="target" type="number" inputmode="decimal" min="0" step="0.01" value="${g.target||''}" placeholder="No target">
     <div class="row" style="margin-top:14px"><button class="btn sm" type="submit">Save</button><button class="btn ghost sm" type="button" data-act="canceledit">Cancel</button></div></form>`;
 }
+function goalCard(g,c){const s=byGoal(g.id),p=g.target?Math.min(100,Math.max(0,s/g.target*100)):0;
+  return `<div class="goal"><div class="gh"><b>${esc(g.name)}${g.kind?`<span class="tag">${g.kind}</span>`:''}</b><span class="num">${peso(s)}</span></div>${g.target?`<div class="meter"><i style="width:${p}%;background:${c.c}"></i></div><small>${Math.floor(p)}% of ${peso(g.target)} · ${s>=g.target?'goal reached':peso(g.target-s)+' to go'}</small>`:'<small>No target set</small>'}
+  <div style="display:flex;justify-content:flex-end;gap:4px"><button class="x" data-act="depgoal" data-id="${g.id}">Add deposit</button><button class="x" data-act="editgoal" data-id="${g.id}">Edit</button><button class="x" data-act="delgoal" data-id="${g.id}">Remove goal</button></div></div>`}
+function debitCard(g){
+  const s=byGoal(g.id),p=g.target?Math.min(100,Math.max(0,s/g.target*100)):0,[c1,c2]=CCOL[dbColor(g)],ym=TODAY.slice(0,7),cut=cutOf(TODAY);
+  const thisCut=sum(inMonth(ym,cut).filter(e=>e.goal===g.id)),thisM=sum(inMonth(ym).filter(e=>e.goal===g.id));
+  const badge=g.target?(s>=g.target?'<span class="cc-due soon" style="color:#0a7d4f">Goal reached</span>':`<span class="cc-due">${Math.floor(p)}% of goal</span>`):'';
+  return `<div class="ccwrap"><article class="ccard" style="--c1:${c1};--c2:${c2}" aria-label="${esc(g.name)} debit card">
+    <div class="cc-top"><span class="cc-name">${esc(g.name)}</span><span class="cc-net">${g.net===''?'':esc((g.net||'Visa').toUpperCase())}<span class="cc-type">DEBIT</span></span></div>
+    <div class="cc-mid"><span class="cc-chip" aria-hidden="true"></span>${badge}</div>
+    <div class="cc-num">•••• •••• •••• ${g.last4?esc(g.last4):'••••'}</div>
+    <div class="cc-bot"><div><small>Saved</small><span class="cc-amt">${peso(s)}</span></div><div style="text-align:right"><small>This cut-off (${cut}th)</small><span class="cc-amt">${peso(thisCut)}</span></div></div>
+  </article>
+  <div class="cc-meta">${g.target?`<div class="meter"><i style="width:${p}%;background:${c2}"></i></div><small>${peso(s)} of ${peso(g.target)} · ${s>=g.target?'goal reached':peso(g.target-s)+' to go'} · ${peso(thisM)} this month</small>`:`<small>No target set · ${peso(thisM)} this month</small>`}
+    <div class="cc-actions"><button class="btn sm ghost" data-act="depgoal" data-id="${g.id}">Add deposit</button><button class="x" data-act="editgoal" data-id="${g.id}">Edit</button><button class="x" data-act="delgoal" data-id="${g.id}">Remove</button></div></div></div>`;
+}
 function goals(){
-  $('#goals').innerHTML=Object.entries(CATS).map(([k,c])=>{const gs=S.goals.filter(g=>g.cat===k);
-    return `<div class="gcol" id="col-${k}"><h3><span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c.c}"></span>${c.l}<span class="note" style="font-weight:400">by ${c.sub.toLowerCase()}</span></h3>${gs.map(g=>{if(g.id===editId)return editForm(g);const s=byGoal(g.id),p=g.target?Math.min(100,Math.max(0,s/g.target*100)):0;
-      return `<div class="goal"><div class="gh"><b>${esc(g.name)}${g.kind?`<span class="tag">${g.kind}</span>`:''}</b><span class="num">${peso(s)}</span></div>${g.target?`<div class="meter"><i style="width:${p}%;background:${c.c}"></i></div><small>${Math.floor(p)}% of ${peso(g.target)} · ${s>=g.target?'goal reached':peso(g.target-s)+' to go'}</small>`:'<small>No target set</small>'}
-      <div style="display:flex;justify-content:flex-end;gap:4px"><button class="x" data-act="editgoal" data-id="${g.id}">Edit</button><button class="x" data-act="delgoal" data-id="${g.id}">Remove goal</button></div></div>`}).join('')||'<p class="empty">No pots yet.</p>'}</div>`}).join('');
+  const head=(k,c)=>`<h3><span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c.c}"></span>${c.l}<span class="note" style="font-weight:400">by ${c.sub.toLowerCase()}</span></h3>`;
+  const ps=S.goals.filter(g=>g.cat==='personal');
+  const personal=`<div class="gcol" id="col-personal">${head('personal',CATS.personal)}<div class="wallet">${ps.map(g=>g.id===editId?editForm(g):debitCard(g)).join('')||'<p class="empty">No savings accounts yet. Add one below.</p>'}</div></div>`;
+  const rest=['travel','gadget'].map(k=>{const c=CATS[k],gs=S.goals.filter(g=>g.cat===k);
+    return `<div class="gcol" id="col-${k}">${head(k,c)}${gs.map(g=>g.id===editId?editForm(g):goalCard(g,c)).join('')||'<p class="empty">No pots yet.</p>'}</div>`}).join('');
+  $('#goals').innerHTML=personal+`<div class="goals2">${rest}</div>`;
 }
 function history(){
   const f=$('#hFilter').value;
@@ -407,13 +487,14 @@ $('#dep').addEventListener('submit',e=>{e.preventDefault();
   save();showMsg('#dMsg',`${sign>0?'Added':'Withdrew'} ${peso(a)} · ${esc(goal(g).name)}, ${$('#dCut').value}th cut-off`);
 });
 const gCat=$('#gCat');
-const syncG=()=>{const c=CATS[gCat.value];$('#gNameL').textContent=c.sub;$('#gName').placeholder=c.ph;$('#gKindW').hidden=gCat.value!=='gadget'};
+const syncG=()=>{const c=CATS[gCat.value];$('#gNameL').textContent=c.sub;$('#gName').placeholder=c.ph;$('#gKindW').hidden=gCat.value!=='gadget';$('#gDebW').hidden=gCat.value!=='personal';if(!$('#gColors').innerHTML)$('#gColors').innerHTML=swatches('gColor',CKEYS[(S.goals.filter(x=>x.cat==='personal').length+1)%CKEYS.length])};
 gCat.addEventListener('change',syncG);syncG();
 $('#gForm').addEventListener('submit',e=>{e.preventDefault();
   const n=$('#gName').value.trim();if(!n)return;
   const g={id:'g'+uid(),cat:gCat.value,name:n,target:parseFloat($('#gTarget').value)||0};
   if(g.cat==='gadget')g.kind=$('#gKind').value;
-  S.goals.push(g);$('#gName').value='';$('#gTarget').value='';save();
+  if(g.cat==='personal'){g.net=$('#gNet').value;const l4=$('#gLast4').value.trim();if(/^\d{4}$/.test(l4))g.last4=l4;const col=document.querySelector('[name=gColor]:checked');if(col)g.color=col.value}
+  S.goals.push(g);$('#gName').value='';$('#gTarget').value='';$('#gLast4').value='';$('#gColors').innerHTML=swatches('gColor',CKEYS[(S.goals.filter(x=>x.cat==='personal').length+1)%CKEYS.length]);save();
 });
 $('#hFilter').addEventListener('change',history);
 $('#cDate').value=TODAY;$('#cCut').value=cutOf(TODAY);
@@ -429,21 +510,26 @@ $('#ccTx').addEventListener('submit',e=>{e.preventDefault();
 $('#ccForm').addEventListener('submit',e=>{e.preventDefault();
   const n=$('#ccName').value.trim();if(!n)return;
   const due=parseInt($('#ccDue').value);
-  S.cards.push({id:'c'+uid(),name:n,limit:parseFloat($('#ccLimit').value)||0,open:parseFloat($('#ccOpen').value)||0,due:due>=1&&due<=31?due:undefined});
-  e.target.reset();save();
+  const l4=$('#ccLast4').value.trim(),col=document.querySelector('[name=ccColor]:checked');
+  S.cards.push({id:'c'+uid(),name:n,net:$('#ccNet').value,last4:/^\d{4}$/.test(l4)?l4:undefined,color:col?col.value:undefined,limit:parseFloat($('#ccLimit').value)||0,open:parseFloat($('#ccOpen').value)||0,due:due>=1&&due<=31?due:undefined});
+  e.target.reset();$('#ccColors').innerHTML=swatches('ccColor',CKEYS[S.cards.length%CKEYS.length]);save();
+  $('#ccList').lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'});
 });
 $('#ccList').addEventListener('submit',e=>{e.preventDefault();const f=e.target,c=card(f.dataset.id);if(!c)return;
   const E=f.elements,n=E['name'].value.trim();if(!n)return;
-  c.name=n;c.limit=parseFloat(E['limit'].value)||0;
+  c.name=n;c.limit=parseFloat(E['limit'].value)||0;c.net=E['net'].value;
+  const l4=E['last4'].value.trim();c.last4=/^\d{4}$/.test(l4)?l4:undefined;
+  const col=f.querySelector('[name=color]:checked');if(col)c.color=col.value;
   const due=parseInt(E['due'].value);c.due=due>=1&&due<=31?due:undefined;
   const bal=parseFloat(E['bal'].value);if(!isNaN(bal))c.open=(c.open||0)+(bal-ccOut(c));
   delete c.s;editCard=null;save();
 });
-$('#goals').addEventListener('change',e=>{if(e.target.name==='cat'){const f=e.target.closest('form');f.querySelector('.ekind').hidden=e.target.value!=='gadget'}});
+$('#goals').addEventListener('change',e=>{if(e.target.name==='cat'){const f=e.target.closest('form');f.querySelector('.ekind').hidden=e.target.value!=='gadget';f.querySelector('.edeb').hidden=e.target.value!=='personal'}});
 $('#goals').addEventListener('submit',e=>{e.preventDefault();const f=e.target,g=goal(f.dataset.id);if(!g)return;
   const E=f.elements,n=E['name'].value.trim();if(!n)return;
   g.name=n;g.cat=E['cat'].value;g.target=parseFloat(E['target'].value)||0;
   if(g.cat==='gadget')g.kind=E['kind'].value;else delete g.kind;
+  if(g.cat==='personal'){g.net=E['net'].value;const l4=E['last4'].value.trim();g.last4=/^\d{4}$/.test(l4)?l4:undefined;const col=f.querySelector('[name=color]:checked');if(col)g.color=col.value}
   delete g.s;editId=null;save();
   const card=document.getElementById('col-'+g.cat);card&&card.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
@@ -456,6 +542,8 @@ document.addEventListener('click',async e=>{
   else if(a==='editgoal'){editId=b.dataset.id;goals();const f=document.querySelector('.gedit input');f&&f.focus()}
   else if(a==='canceledit'){editId=null;goals()}
   else if(a==='gotocc'){$('#cc').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(a==='depgoal'){$('#dGoal').value=b.dataset.id;document.querySelector('[name=typ][value="1"]').checked=true;$('#dep').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('#dAmt').focus({preventScroll:true}),350)}
+  else if(a==='paycard'){$('#cCard').value=b.dataset.id;document.querySelector('[name=cct][value=pay]').checked=true;$('#ccTx').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('#cAmt').focus({preventScroll:true}),350)}
   else if(a==='editcard'){editCard=b.dataset.id;cards();const f=document.querySelector('.ccedit input');f&&f.focus()}
   else if(a==='cancelcard'){editCard=null;cards()}
   else if(a==='whatsnew'){news(true);$('#newsBand').scrollIntoView({behavior:'smooth',block:'start'})}
